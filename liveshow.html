@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Shows • Rhythm House Vault</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+   
+    /* --- Show Hero with Ken Burns Animation --- */
+    .shows-hero {
+      height: 65vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-video-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(rgba(0,0,0,0.5), var(--dark)),
+                  url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&q=80&w=2070');
+      background-size: cover;
+      background-position: center;
+      animation: kenburns 20s infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes kenburns {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+
+    .shows-hero h1 { 
+        font-size: clamp(3rem, 8vw, 5rem); 
+        font-weight: 900; 
+        text-transform: uppercase; 
+        margin-bottom: 10px;
+        text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* --- Shows Section --- */
+    .container { max-width: 1200px; margin: 0 auto; padding: 5rem 5%; }
+
+    .shows-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .show-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      padding: 2rem;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .show-card:hover {
+      border-color: var(--primary);
+      transform: translateX(10px) scale(1.02);
+      box-shadow: -10px 10px 30px rgba(229, 9, 20, 0.1);
+    }
+
+    .show-date {
+      text-align: center;
+      min-width: 120px;
+      padding: 1rem;
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .show-date .day { font-size: 2.5rem; font-weight: 900; display: block; color: var(--primary); line-height: 1; }
+    .show-date .month { font-size: 1rem; text-transform: uppercase; color: white; letter-spacing: 2px; }
+
+    .show-details {
+      padding-left: 2.5rem;
+      flex-grow: 1;
+    }
+
+    .show-details h3 { font-size: 1.8rem; color: white; margin-bottom: 8px; transition: 0.3s; }
+    .show-card:hover h3 { color: var(--primary); }
+    .show-details p { color: var(--gray); font-size: 1rem; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .show-details i { color: var(--primary); width: 20px; }
+
+    .show-action {
+      padding-left: 2rem;
+    }
+
+    .btn-ticket {
+      background: white;
+      color: black;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.4s;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .btn-ticket:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(229, 9, 20, 0.3);
+    }
+
+    .btn-ticket.sold-out {
+      background: #333;
+      color: #666;
+      cursor: not-allowed;
+    }
+
+    /* --- Reveal Animation --- */
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+ 
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="logo">Rhythm<span>House</span></a>
+
+    <div class="nav-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search Movie, Band, Year..." onkeyup="filterProducts()">
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      
+      <li class="dropdown">
+        <a href="javascript:void(0)" class="dropbtn">Music Categories <i class="fas fa-caret-down"></i></a>
+        <div class="dropdown-content">
+          <a href="#"><i class="fas fa-child"></i> Kids Songs</a>
+          <a href="#"><i class="fas fa-user"></i> Adult Songs (18+)</a>
+          <a href="#"><i class="fas fa-om"></i> Devotional</a>
+          <a href="#"><i class="fas fa-guitar"></i> Rock & Pop</a>
+          <a href="#"><i class="fas fa-compact-disc"></i> Rare Vinyls</a>
+        </div>
+      </li>
+    
+      <li><a href="liveshow.html">Live Shows</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li class="cart-icon"><i class="fas fa-shopping-cart"></i><span id="cartCount">0</span></li>
+      
+      <li><a href="#" class="login-btn">Login</a></li>
+    </ul>
+  </nav>
+</header>
+</header>
+
+<section class="shows-hero">
+  <div class="hero-video-bg"></div>
+  <div class="animate__animated animate__fadeInUp">
+    <h1>Rhythm House</h1>
+    <p style="letter-spacing: 3px; color: #aaa;">WHERE HISTORY MEETS THE STAGE</p>
+  </div>
+</section>
+
+<div class="container">
+  <h2 style="margin-bottom: 4rem; text-align: center; font-size: 2.5rem;" class="reveal">2026 Concert Lineup</h2>
+  
+  <div class="shows-list" id="showsContainer">
+    </div>
+</div>
+
+<footer class="main-footer">
+    <div class="footer-grid">
+      <div class="footer-brand reveal" style="margin-left: 20px;">
+        <h2>RHYTHM<span>HOUSE</span></h2>
+        <p>Providing the city with the finest collection of Classical, Rock, and Regional music since 1948. From vintage tapes to modern Blu-rays.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links reveal">
+        <h3>Quick Explore</h3>
+        <ul>
+          <li><a href="#">The Collection</a></li>
+          <li><a href="#">Live Concert Schedule</a></li>
+          <li><a href="#">Member Benefits</a></li>
+          <li><a href="#">Our History</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact reveal">
+        <h3>Get In Touch</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Kala Ghoda, Fort, Mumbai - 400001</p>
+        <p><i class="fas fa-phone"></i> +91 22 2284 2835</p>
+        <p><i class="fas fa-envelope"></i> contact@rhythmhouse.com</p>
+        <p><i class="fas fa-clock"></i> Mon - Sat: 10:00 AM - 9:00 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Rhythm House Music Store. All Rights Reserved. <br> Designed for eProjects Team.</p>
+    </div>
+</footer>
+
+<script>
+  // Expanded list with 10 upcoming events
+  const shows = [
+    { id: 1, day: "24", month: "Mar", title: "The Rolling Stones: Unplugged", venue: "The Basement Vault", time: "08:00 PM", price: "4500", status: "Available" },
+    { id: 2, day: "02", month: "Apr", title: "Rahat Fateh Ali Khan: Sufi Soul", venue: "Grand Arena", time: "07:30 PM", price: "3200", status: "Available" },
+    { id: 3, day: "15", month: "Apr", title: "Jazz Revival: The Blue Notes", venue: "Vault Lounge", time: "09:00 PM", price: "1200", status: "Sold Out" },
+    { id: 4, day: "28", month: "Apr", title: "A.R. Rahman: Orchestral Magic", venue: "National Theatre", time: "06:00 PM", price: "5500", status: "Available" },
+    { id: 5, day: "10", month: "May", title: "Classic Rock Tribute: Pink Floyd", venue: "The Basement Vault", time: "08:30 PM", price: "1800", status: "Available" },
+    { id: 6, day: "22", month: "May", title: "Evening with Anoushka Shankar", venue: "Sitar Room", time: "07:00 PM", price: "2800", status: "Available" },
+    { id: 7, day: "05", month: "Jun", title: "Metallica: S&M Tribute", venue: "The Arena", time: "09:00 PM", price: "3500", status: "Available" },
+    { id: 8, day: "18", month: "Jun", title: "Bollywood Retro: RD Burman Night", venue: "Vault Lounge", time: "08:00 PM", price: "1500", status: "Sold Out" },
+    { id: 9, day: "02", month: "Jul", title: "Coldplay: Midnight Sun (Cover)", venue: "Sky Terrace", time: "07:30 PM", price: "2200", status: "Available" },
+    { id: 10, day: "15", month: "Jul", title: "Indie Folk: Prateek Kuhad Live", venue: "The Basement Vault", time: "08:00 PM", price: "2500", status: "Available" }
+  ];
+
+  function renderShows() {
+    const container = document.getElementById('showsContainer');
+    container.innerHTML = shows.map((show, index) => `
+      <div class="show-card reveal" style="transition-delay: ${index * 0.1}s">
+        <div class="show-date">
+          <span class="day">${show.day}</span>
+          <span class="month">${show.month}</span>
+        </div>
+        <div class="show-details">
+          <h3>${show.title}</h3>
+          <p><i class="fas fa-map-marker-alt"></i> ${show.venue}</p>
+          <p><i class="fas fa-clock"></i> ${show.time}</p>
+        </div>
+        <div class="show-action">
+          ${show.status === 'Sold Out' 
+            ? `<button class="btn-ticket sold-out" disabled>Sold Out</button>` 
+            : `<button class="btn-ticket" onclick="bookTicket('${show.title}')">Get Tickets - Rs. ${show.price}</button>`
+          }
+        </div>
+      </div>
+    `).join('');
+    
+    // Trigger reveal immediately for visible items
+    setTimeout(reveal, 100);
+  }
+
+  function bookTicket(title) {
+    alert(`Confirming your seat for: ${title}\nRedirecting to secure payment...`);
+  }
+
+  function reveal() {
+    document.querySelectorAll(".reveal").forEach(r => {
+      const triggerBottom = window.innerHeight * 0.9;
+      const elementTop = r.getBoundingClientRect().top;
+      if (elementTop < triggerBottom) {
+        r.classList.add("active");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", reveal);
+  window.addEventListener("load", renderShows);
+</script>
+
+</body>
+</html>
